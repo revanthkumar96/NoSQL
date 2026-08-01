@@ -1,0 +1,20 @@
+[project]
+name = "mongodb-business-case-study"
+version = "1.0.0"
+description = "MongoDB exploratory data analysis of the sample_supplies sales dataset"
+requires-python = ">=3.10"
+dependencies = [
+    "jupyter>=1.0,<2",
+    "matplotlib>=3.7,<4",
+    "mongomock>=4.1,<5",
+    "nbclient>=0.10,<1",
+    "nbformat>=5.9,<6",
+    "numpy>=1.24,<3",
+    "pandas>=2.0,<4",
+    "pymongo>=4.6,<5",
+    "seaborn>=0.12,<1",
+]
+
+[tool.uv]
+package = false
+
