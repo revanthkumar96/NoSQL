@@ -23,16 +23,29 @@ The completed notebook answers all 20 assigned business questions with:
 |   |-- MongoDB_Business_Case_Study.ipynb
 |   `-- homework_casestudy_questions.ipynb
 |-- scripts/
-|   `-- generate_notebook.py
+|   |-- analyze_metrics.py
+|   |-- generate_notebook.py
+|   `-- validate_submission.py
 |-- .gitignore
+|-- pyproject.toml
 |-- README.md
-`-- requirements.txt
+|-- requirements.txt
+`-- uv.lock
 ```
 
 ## Run locally
 
+### Recommended: uv
+
+```powershell
+uv sync
+uv run jupyter notebook
+```
+
+### Alternative: pip
+
 1. Create and activate a Python virtual environment.
-2. Install the dependencies:
+2. Install dependencies:
 
    ```powershell
    pip install -r requirements.txt
@@ -51,6 +64,20 @@ The notebook first tries `mongodb://localhost:27017`. If MongoDB is not
 available, it transparently uses `mongomock` and loads the included dataset so
 reviewers can reproduce every result without additional setup.
 
+## Verify the submission
+
+The committed notebook has already been executed and includes its tables and
+charts. To check its structure and outputs:
+
+```powershell
+uv run python scripts/validate_submission.py
+uv run python scripts/analyze_metrics.py
+```
+
+`validate_submission.py` checks notebook validity, question coverage, execution
+counts, error outputs, embedded charts, and dataset size. `analyze_metrics.py`
+independently recalculates the headline metrics directly from the source data.
+
 ## Using a local MongoDB server
 
 Start MongoDB on port `27017` before running the notebook. If the
@@ -59,7 +86,7 @@ automatically. Existing data is left unchanged.
 
 ## Submission checklist
 
-- Fill in the student name and roll number in the first notebook cell.
+- Confirm the student name and fill in the roll number in the first notebook cell.
 - Run all cells and confirm there are no errors.
 - Push this repository to a **public** GitHub repository.
 - Check the notebook renders correctly on GitHub.
@@ -69,4 +96,3 @@ automatically. Existing data is left unchanged.
 
 - [Assignment and sample notebook](https://github.com/Sainadh-Bahadursha/MongoDB_EDA_Case_Study)
 - [MongoDB sample dataset](https://github.com/neelabalan/mongodb-sample-dataset)
-
