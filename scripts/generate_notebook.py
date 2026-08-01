@@ -50,8 +50,8 @@ def main() -> None:
 
         | Particular | Details |
         |---|---|
-        | Student Name | S. Revanth Kumar |
-        | Roll Number | **Add roll number before submission** |
+        | Student Name | Sudikonda Revanth Kumar |
+        | Roll Number | 23L31A43B6 |
         | Branch | CSE-AI |
         | Year & Semester | IV Year & I Semester |
         | Subject | NoSQL Databases |
